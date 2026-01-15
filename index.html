@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GM Studios | Video Editor Layout</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Horizontal Split -->
+        <div class="column left-column" id="left-column">
+            <div class="panel operations" id="operations">
+                <h3></h3>
+                <div class="content"></div>
+            </div>
+            <div class="resizer horizontal-resizer" id="resizer-op-time"></div>
+            <div class="panel timeline" id="timeline">
+                <h3></h3>
+                <div class="content"></div>
+            </div>
+            <div class="resizer horizontal-resizer" id="resizer-time-eff"></div>
+            <div class="panel effects" id="effects">
+                <h3></h3>
+                <div class="content"></div>
+            </div>
+        </div>
+
+        <div class="resizer vertical-resizer" id="resizer-main"></div>
+
+        <div class="column right-column" id="right-column">
+            <div class="panel media" id="media">
+                <h3></h3>
+                <div class="content"></div>
+            </div>
+            <div class="resizer horizontal-resizer" id="resizer-med-prev"></div>
+            <div class="panel preview" id="preview">
+                <h3></h3>
+                <div class="content"></div>
+            </div>
+            <div class="resizer horizontal-resizer" id="resizer-prev-export"></div>
+            <div class="panel export" id="export">
+                <h3></h3>
+                <div class="content"></div>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+:root {
+    --bg-dark: #0a0a0c;
+    --panel-bg: rgba(255, 255, 255, 0.03);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --accent-color: #7c4dff;
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    --resizer-hover: #7c4dff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    padding: 8px;
+}
+
+.left-column {
+    flex: 1; /* Will be adjusted by JS */
+    min-width: 250px;
+}
+
+.right-column {
+    flex: 1.5; /* Large side for preview/media */
+    min-width: 350px;
+}
+
+.panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: border-color 0.2s;
+}
+
+.panel:hover {
+    border-color: rgba(124, 77, 255, 0.4);
+}
+
+.panel h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.panel .content {
+    flex-grow: 1;
+    border: 1px dashed rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* Specific Initial Heights */
+
+.operations { height: 15%; }
+.timeline { height: 70%; }
+.effects { height: 15%; }
+
+.media { height: 30%; }
+.preview { height: 60%; }
+.export { height: 10%; }
+
+/* Resizers */
+
+.resizer {
+    background: transparent;
+    transition: background 0.2s;
+    z-index: 10;
+}
+
+.resizer:hover {
+    background: var(--resizer-hover);
+}
+
+.vertical-resizer {
+    width: 4px;
+    cursor: col-resize;
+    height: 100%;
+    margin: 0 4px;
+}
+
+.horizontal-resizer {
+    height: 4px;
+    cursor: row-resize;
+    width: 100%;
+    margin: 4px 0;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.panel {
+    animation: fadeIn 0.5s ease forwards;
+}
